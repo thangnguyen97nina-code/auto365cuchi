@@ -225,7 +225,7 @@
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1), transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.is-visible {
@@ -233,17 +233,282 @@
   transform: translateY(0);
 }
 
+/* Staggered child cascade inside revealed sections */
+.reveal .stagger-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.reveal.is-visible .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.is-visible .stagger-item:nth-child(1) { transition-delay: 40ms; }
+.reveal.is-visible .stagger-item:nth-child(2) { transition-delay: 100ms; }
+.reveal.is-visible .stagger-item:nth-child(3) { transition-delay: 160ms; }
+.reveal.is-visible .stagger-item:nth-child(4) { transition-delay: 220ms; }
+.reveal.is-visible .stagger-item:nth-child(5) { transition-delay: 280ms; }
+.reveal.is-visible .stagger-item:nth-child(6) { transition-delay: 340ms; }
+
+/* Glossy light sweep across slanted buttons on hover */
+.btn-slant,
+.btn-slant-notch {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-slant::after,
+.btn-slant-notch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-slant:hover::after,
+.btn-slant-notch:hover::after {
+  left: 150%;
+}
+
+/* Hero entrance choreography */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroFadeUp 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-d1 { animation-delay: 60ms; }
+.hero-d2 { animation-delay: 150ms; }
+.hero-d3 { animation-delay: 240ms; }
+.hero-d4 { animation-delay: 330ms; }
+.hero-d5 { animation-delay: 420ms; }
+.hero-d6 { animation-delay: 500ms; }
+
+/* Subtle ambient light sheen across dark hero */
+@keyframes heroLightSweep {
+  0% {
+    transform: translateX(-100%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.hero-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(109, 123, 255, 0.12) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: heroLightSweep 7.5s ease-in-out infinite;
+}
+
+/* Ambient electric-blue glow pulse */
+@keyframes blueGlowPulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.glow-pulse {
+  animation: blueGlowPulse 4.5s ease-in-out infinite;
+}
+
+/* Floating call button soft ripple ring */
+@keyframes fabRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.58);
+    opacity: 0;
+  }
+}
+
+.fab-pulse {
+  position: relative;
+}
+
+.fab-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid #2B3CF2;
+  animation: fabRipple 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+/* Modal & Dropdown & Crossfade animations */
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes crossFade {
+  from {
+    opacity: 0.25;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-backdrop {
+  animation: backdropFade 220ms ease-out forwards;
+}
+
+.anim-modal {
+  animation: modalPop 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-drawer {
+  animation: drawerSlide 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-crossfade {
+  animation: crossFade 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle top blue highlight bar on product card hover */
+.product-card-fx {
+  position: relative;
+}
+
+.product-card-fx::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--grad-h);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 20;
+}
+
+.product-card-fx:hover::before {
+  transform: scaleX(1);
+}
+
+.product-card-fx:hover {
+  transform: translateY(-4px);
+}
+
+/* Smooth blue glow hover for service bento tiles */
+.service-tile-fx {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms ease;
+}
+
+.service-tile-fx:hover {
+  box-shadow: 0 14px 30px -10px rgba(3, 6, 185, 0.45);
+}
+
+/* Smooth scroll-progress bar */
+.scroll-progress-bar {
+  background: linear-gradient(90deg, #0306B9 0%, #2B3CF2 65%, #6D7BFF 100%);
+  transform-origin: left center;
+  transition: transform 60ms linear;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .reveal,
+  .reveal .stagger-item,
+  .hero-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .hero-sweep::after,
+  .glow-pulse,
+  .fab-pulse::before,
+  .btn-slant::after,
+  .btn-slant-notch::after {
+    animation: none !important;
+    transition: none !important;
+    display: none;
+  }
+  .anim-backdrop,
+  .anim-modal,
+  .anim-drawer,
+  .anim-crossfade {
+    animation: none !important;
+    transition: none !important;
   }
   .btn-slant,
   .eco-card,
+  .product-card-fx,
   img {
     transition: none !important;
   }

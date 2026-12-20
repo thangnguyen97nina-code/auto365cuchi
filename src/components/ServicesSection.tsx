@@ -113,7 +113,7 @@ function ServiceTile({
     <button
       type="button"
       onClick={onClick}
-      className={`group relative w-full overflow-hidden rounded-[12px] bg-[#111] text-left cursor-pointer focus-visible:outline-2 ${className}`}
+      className={`service-tile-fx group relative w-full overflow-hidden rounded-[12px] bg-[#111] text-left cursor-pointer focus-visible:outline-2 ${className}`}
       aria-label={`Xem dịch vụ ${item.num} - ${item.title}`}
     >
       <SafeImage

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { SITE_DATA } from '../data/site';
 import { Eyebrow, SafeImage } from './BrandUI';
 
@@ -17,7 +18,7 @@ export function BrandsSection() {
           {SITE_DATA.brands.items.map((brand) => (
             <div
               key={brand.name}
-              className="flex h-[56px] w-full items-center justify-center px-2 opacity-95 hover:opacity-100 transition-opacity"
+              className="stagger-item flex h-[56px] w-full items-center justify-center px-2 opacity-90 hover:opacity-100 hover:scale-105 transition-all"
             >
               <SafeImage
                 src={brand.image}
@@ -111,10 +112,45 @@ export function AboutSection() {
   );
 }
 
-/* 8) STATS — bg #F4F4F4, height ≈ 233px, 4 white cards */
+/* 8) STATS — bg #F4F4F4, height ≈ 233px, 4 white cards with count-up for 2019 */
 export function StatsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [year, setYear] = useState(2019);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !startedRef.current) {
+          startedRef.current = true;
+          const start = 2000;
+          const target = 2019;
+          const duration = 900;
+          const t0 = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.min(1, (now - t0) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setYear(Math.round(start + (target - start) * eased));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       aria-label="Thông số nổi bật"
       className="w-full bg-[#F4F4F4] py-12 lg:py-0 lg:h-[233px] flex items-center"
     >
@@ -123,14 +159,14 @@ export function StatsSection() {
           {SITE_DATA.stats.map((stat) => (
             <div
               key={stat.value}
-              className="flex h-[95px] flex-col items-center justify-center rounded-[10px] bg-white px-4 text-center shadow-[0_6px_20px_rgba(0,0,0,0.05)]"
+              className="stagger-item flex h-[95px] flex-col items-center justify-center rounded-[10px] bg-white px-4 text-center shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(3,6,185,0.12)] transition-all"
             >
               <div
                 className={`text-[24px] sm:text-[28px] font-extrabold leading-tight tracking-tight tabular-nums ${
                   stat.highlight ? 'text-[#0306B9]' : 'text-[#1B1B1B]'
                 }`}
               >
-                {stat.value}
+                {stat.highlight ? year : stat.value}
               </div>
               <div className="mt-1 text-[12px] sm:text-[13px] font-medium text-[#555555]">
                 {stat.label}

@@ -21,7 +21,7 @@ export function EcosystemSection() {
             <a
               key={item.label}
               href={item.href}
-              className="eco-card shrink-0 w-[166px] md:w-auto h-[127px] snap-start rounded-[12px] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.06)] flex items-center justify-center p-2.5 focus-visible:outline-2"
+              className="eco-card stagger-item shrink-0 w-[166px] md:w-auto h-[127px] snap-start rounded-[12px] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.06)] flex items-center justify-center p-2.5 focus-visible:outline-2"
             >
               <div className="eco-card-inner flex flex-col items-center justify-center w-full h-full">
                 <div className="h-[72px] w-full flex items-center justify-center overflow-hidden">

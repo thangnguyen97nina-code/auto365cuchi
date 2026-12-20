@@ -6,8 +6,15 @@ export function Hero() {
   return (
     <section
       aria-label="Giới thiệu Auto 365 Củ Chi"
-      className="relative w-full overflow-hidden hero-canvas-bg text-white lg:h-[586px]"
+      className="relative w-full overflow-hidden hero-canvas-bg hero-sweep text-white lg:h-[586px]"
     >
+      {/* Subtle ambient electric-blue glow pulse behind car edge */}
+      <div
+        aria-hidden="true"
+        className="glow-pulse hidden lg:block pointer-events-none absolute right-[12%] bottom-[-80px] h-[260px] w-[520px] rounded-full blur-[90px]"
+        style={{ background: 'rgba(3, 6, 185, 0.55)' }}
+      />
+
       {/* Desktop right-side full-bleed composite: recolored electric blue panel + garage facade + Audi RS7 */}
       <div className="hidden lg:block absolute top-0 bottom-0 right-0 w-[62%] xl:w-[60%] pointer-events-none select-none">
         <SafeImage
@@ -30,7 +37,7 @@ export function Hero() {
       <div className="site-container relative z-10 flex flex-col justify-between h-full py-10 lg:py-0">
         <div className="max-w-[460px] lg:pt-[56px] lg:pb-[44px]">
           {/* Tag with small gradient flag icon */}
-          <div className="inline-flex items-center gap-2 text-[14px] sm:text-[16.5px] font-extrabold tracking-[0.08em] uppercase text-white">
+          <div className="hero-enter hero-d1 inline-flex items-center gap-2 text-[14px] sm:text-[16.5px] font-extrabold tracking-[0.08em] uppercase text-white">
             <span
               className="inline-block h-[13px] w-[13px] bg-brand-grad shrink-0"
               style={{ clipPath: 'polygon(0 0, 75% 0, 100% 100%, 0 100%)' }}
@@ -40,22 +47,22 @@ export function Hero() {
           </div>
 
           {/* Main Display Title — Exo 2 800 italic */}
-          <h1 className="mt-3 font-exo italic font-extrabold leading-[1.02] tracking-[0.04em] uppercase text-[40px] sm:text-[50px] lg:text-[62px]">
+          <h1 className="hero-enter hero-d2 mt-3 font-exo italic font-extrabold leading-[1.02] tracking-[0.04em] uppercase text-[40px] sm:text-[50px] lg:text-[62px]">
             <span className="block text-grad-dark">{SITE_DATA.hero.titleTop}</span>
             <span className="block text-white">{SITE_DATA.hero.titleBottom}</span>
           </h1>
 
           {/* Subtitle paragraph */}
-          <p className="mt-4 max-w-[410px] text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#DDDDDD]">
+          <p className="hero-enter hero-d3 mt-4 max-w-[410px] text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#DDDDDD]">
             {SITE_DATA.hero.description}
           </p>
 
           {/* 3 Chamfered Thumbnails */}
-          <div className="mt-5 flex items-center gap-[12px] sm:gap-[14px]">
+          <div className="hero-enter hero-d4 mt-5 flex items-center gap-[12px] sm:gap-[14px]">
             {SITE_DATA.hero.thumbs.map((thumb, i) => (
               <div
                 key={i}
-                className="relative h-[68px] w-[90px] sm:h-[83px] sm:w-[110px] bg-white p-[2px] hero-thumb-clip shrink-0 shadow-lg"
+                className="group relative h-[68px] w-[90px] sm:h-[83px] sm:w-[110px] bg-white p-[2px] hero-thumb-clip shrink-0 shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_10px_24px_-6px_rgba(43,60,242,0.65)]"
               >
                 <SafeImage
                   src={thumb.src}
@@ -63,14 +70,14 @@ export function Hero() {
                   width={110}
                   height={83}
                   loading="eager"
-                  className="h-full w-full object-cover hero-thumb-clip"
+                  className="h-full w-full object-cover hero-thumb-clip transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
             ))}
           </div>
 
           {/* Slanted CTA Button */}
-          <div className="mt-6">
+          <div className="hero-enter hero-d5 mt-6">
             <a
               href="#lien-he"
               className="btn-slant h-[42px] w-full sm:w-[155px] text-[13.5px] tracking-[0.03em]"
@@ -82,9 +89,9 @@ export function Hero() {
           {/* Bottom Hotline Block */}
           <a
             href={SITE_DATA.brand.hotlineHref}
-            className="mt-7 inline-flex items-center gap-3.5 group"
+            className="hero-enter hero-d6 mt-7 inline-flex items-center gap-3.5 group"
           >
-            <span className="flex h-[48px] w-[48px] items-center justify-center rounded-full bg-brand-grad border-2 border-white text-white shadow-lg group-hover:scale-105 transition-transform">
+            <span className="fab-pulse flex h-[48px] w-[48px] items-center justify-center rounded-full bg-brand-grad border-2 border-white text-white shadow-lg group-hover:scale-105 transition-transform">
               <Phone className="h-5 w-5 fill-current" />
             </span>
             <span className="flex flex-col leading-tight">

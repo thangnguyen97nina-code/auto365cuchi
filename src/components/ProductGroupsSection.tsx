@@ -226,10 +226,10 @@ function ProductGroupRow({
             <article
               key={product.id}
               onClick={() => onSelectProduct(product)}
-              className={`group shrink-0 snap-start w-[68vw] max-w-[240px] sm:w-[calc((100%-34px)/3)] lg:w-[calc((100%-68px)/5)] h-[312px] rounded-[8px] border bg-white flex flex-col justify-between overflow-hidden cursor-pointer transition-all duration-200 ${
+              className={`product-card-fx stagger-item group shrink-0 snap-start w-[68vw] max-w-[240px] sm:w-[calc((100%-34px)/3)] lg:w-[calc((100%-68px)/5)] h-[312px] rounded-[8px] border bg-white flex flex-col justify-between overflow-hidden cursor-pointer transition-all duration-200 ${
                 isFeatured
-                  ? 'border-[#E6E6E6] shadow-[0_8px_22px_rgba(0,0,0,0.08)] hover:shadow-[0_12px_28px_rgba(3,6,185,0.14)]'
-                  : 'border-[#E6E6E6] hover:border-[#C7CAFA] hover:shadow-[0_10px_24px_rgba(0,0,0,0.09)]'
+                  ? 'border-[#E6E6E6] shadow-[0_8px_22px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_30px_rgba(3,6,185,0.16)]'
+                  : 'border-[#E6E6E6] hover:border-[#C7CAFA] hover:shadow-[0_12px_28px_rgba(3,6,185,0.12)]'
               }`}
             >
               {/* Image Area (185px) with small blue AUTO365 watermark top-right */}

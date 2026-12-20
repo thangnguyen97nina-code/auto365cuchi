@@ -8,8 +8,15 @@ export function CtaBanner() {
   return (
     <section
       aria-label="Liên hệ nâng cấp xe hơi chuyên nghiệp"
-      className="relative w-full overflow-hidden cta-carbon-bg text-white lg:h-[417px]"
+      className="relative w-full overflow-hidden cta-carbon-bg hero-sweep text-white lg:h-[417px]"
     >
+      {/* Ambient pulsing blue floor glow */}
+      <div
+        aria-hidden="true"
+        className="glow-pulse pointer-events-none absolute left-[18%] bottom-[-70px] h-[180px] w-[520px] rounded-full blur-[75px]"
+        style={{ background: 'rgba(3, 6, 185, 0.7)' }}
+      />
+
       {/* Desktop Left full-bleed car + parts composite (already blue-recolored) */}
       <div className="hidden lg:block absolute inset-y-0 left-0 w-[59%] pointer-events-none select-none">
         <SafeImage
@@ -208,7 +215,7 @@ export function CompareSection() {
             className="relative h-[260px] sm:h-[360px] lg:h-[429px] w-full overflow-hidden rounded-[10px] select-none touch-none cursor-ew-resize bg-[#111]"
           >
             {/* RIGHT / BEFORE Layer (full frame base) */}
-            <div className="absolute inset-0">
+            <div key={`before-${activeTab.id}`} className="anim-crossfade absolute inset-0">
               <SafeImage
                 src={activeTab.image}
                 alt={`${activeTab.beforeTitle} — trước khi thực hiện`}
@@ -217,7 +224,6 @@ export function CompareSection() {
               <div
                 className="absolute inset-0"
                 style={{
-                  backdropFilter: 'blur(0px)',
                   background: 'rgba(15,18,24,0.18)',
                 }}
               />
@@ -241,7 +247,8 @@ export function CompareSection() {
 
             {/* LEFT / AFTER Layer (clipped dynamically by slider position) */}
             <div
-              className="absolute inset-0 pointer-events-none"
+              key={`after-${activeTab.id}`}
+              className="anim-crossfade absolute inset-0 pointer-events-none"
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
             >
               <img

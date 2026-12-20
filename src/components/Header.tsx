@@ -18,6 +18,7 @@ interface HeaderProps {
 
 export function Header({ onOpenWarranty, onSearchSubmit }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [catOpen, setCatOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -26,7 +27,36 @@ export function Header({ onOpenWarranty, onSearchSubmit }: HeaderProps) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const sectionIds = [
+      'top',
+      'dich-vu',
+      'san-pham',
+      'gioi-thieu',
+      'hieu-qua',
+      'tin-tuc',
+      'lien-he',
+    ];
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+
+      // Scroll-spy for active menu link
+      const offset = y + 180;
+      let current = '#top';
+      for (const id of sectionIds) {
+        if (id === 'top') continue;
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= offset) {
+          current = `#${id}`;
+        }
+      }
+      if (y < 240) current = '#top';
+      setActiveNav(current);
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -205,7 +235,7 @@ export function Header({ onOpenWarranty, onSearchSubmit }: HeaderProps) {
             </button>
 
             {catOpen && (
-              <div className="absolute left-0 top-full z-50 w-[226px] rounded-b-lg border border-t-0 border-[#E5E5E5] bg-white py-1.5 shadow-xl">
+              <div className="anim-modal absolute left-0 top-full z-50 w-[226px] rounded-b-lg border border-t-0 border-[#E5E5E5] bg-white py-1.5 shadow-xl">
                 {SITE_DATA.header.categories.map((cat) => (
                   <a
                     key={cat.label}
@@ -245,16 +275,27 @@ export function Header({ onOpenWarranty, onSearchSubmit }: HeaderProps) {
         </div>
       </nav>
 
+      {/* Scroll Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] bg-transparent overflow-hidden"
+      >
+        <div
+          className="scroll-progress-bar h-full w-full"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
       {/* Mobile / Tablet Slide Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/55"
+            className="anim-backdrop fixed inset-0 bg-black/55"
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
           <aside
-            className="relative z-10 flex h-full w-[300px] max-w-[85vw] flex-col bg-white shadow-2xl overflow-y-auto"
+            className="anim-drawer relative z-10 flex h-full w-[300px] max-w-[85vw] flex-col bg-white shadow-2xl overflow-y-auto"
             aria-label="Menu di động"
           >
             <div className="flex items-center justify-between border-b border-[#EEE] px-4 py-3.5">

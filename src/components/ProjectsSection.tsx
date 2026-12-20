@@ -93,10 +93,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     description: card.specs,
                   })
                 }
-                className="group flex flex-col justify-between rounded-[12px] border border-[#E6E6E6] bg-white p-[20px] min-h-[190px] lg:h-[202px] text-left cursor-pointer transition-all hover:border-[#C7CAFA] hover:shadow-[0_10px_24px_rgba(3,6,185,0.09)]"
+                className="stagger-item group flex flex-col justify-between rounded-[12px] border border-[#E6E6E6] bg-white p-[20px] min-h-[190px] lg:h-[202px] text-left cursor-pointer transition-all hover:-translate-y-1 hover:border-[#C7CAFA] hover:shadow-[0_12px_26px_rgba(3,6,185,0.12)]"
               >
                 <div>
-                  <span className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] bg-[#E9EAFD]">
+                  <span className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] bg-[#E9EAFD] transition-transform duration-200 group-hover:scale-110">
                     {renderIcon(card.icon)}
                   </span>
                   <div className="mt-3 text-[11px] font-medium text-[#777]">

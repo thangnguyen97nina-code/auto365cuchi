@@ -78,9 +78,10 @@ export function NewsSection({
           {/* Left Featured Slider Card */}
           <article className="flex flex-col justify-between rounded-[10px] bg-white p-[10px] shadow-[0_6px_20px_rgba(0,0,0,0.05)]">
             <button
+              key={featured.id}
               type="button"
               onClick={() => onSelectNews(featured)}
-              className="group relative block h-[220px] sm:h-[270px] w-full overflow-hidden rounded-[8px] bg-[#111] text-left cursor-pointer"
+              className="anim-crossfade group relative block h-[220px] sm:h-[270px] w-full overflow-hidden rounded-[8px] bg-[#111] text-left cursor-pointer"
             >
               <SafeImage
                 src={featured.image}
@@ -141,7 +142,7 @@ export function NewsSection({
               <article
                 key={item.id}
                 onClick={() => onSelectNews(item)}
-                className="group flex flex-col sm:flex-row overflow-hidden rounded-[10px] bg-white shadow-[0_4px_16px_rgba(0,0,0,0.04)] cursor-pointer transition-shadow hover:shadow-[0_10px_24px_rgba(3,6,185,0.09)] sm:h-[140px]"
+                className="stagger-item group flex flex-col sm:flex-row overflow-hidden rounded-[10px] bg-white shadow-[0_4px_16px_rgba(0,0,0,0.04)] cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(3,6,185,0.1)] sm:h-[140px]"
               >
                 <div className="h-[160px] sm:h-full sm:w-[180px] shrink-0 overflow-hidden bg-[#EEE]">
                   <SafeImage
@@ -401,7 +402,7 @@ export function FloatingActions({
         <a
           href={SITE_DATA.brand.hotlineHref}
           aria-label={`Gọi ngay ${SITE_DATA.brand.hotlineDisplay}`}
-          className="flex h-[48px] w-[48px] items-center justify-center rounded-full bg-brand-grad text-white shadow-[0_6px_18px_rgba(3,6,185,0.5)] hover:scale-105 transition-transform"
+          className="fab-pulse flex h-[48px] w-[48px] items-center justify-center rounded-full bg-brand-grad text-white shadow-[0_6px_18px_rgba(3,6,185,0.5)] hover:scale-105 transition-transform"
         >
           <Phone className="h-5 w-5 fill-current" />
         </a>
