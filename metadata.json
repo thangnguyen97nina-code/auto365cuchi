@@ -1,0 +1,6 @@
+{
+  "name": "Auto 365 Củ Chi",
+  "description": "Hệ thống nâng cấp xe toàn quốc — Phim cách nhiệt, đèn tăng sáng, màn hình Android, camera hành trình, Android Box và chăm sóc xe chuyên nghiệp tại Củ Chi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
