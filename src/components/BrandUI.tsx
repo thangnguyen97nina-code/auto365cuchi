@@ -43,6 +43,85 @@ export function BrandLogo({
   );
 }
 
+
+/* Tagline fitted to the exact width of the logo above (SVG textLength = even letter-spacing,
+   no ugly word gaps). tone: dark text on light bg / light text on dark bg */
+export function FittedTagline({
+  text,
+  tone = 'dark',
+  className = '',
+}: {
+  text: string;
+  tone?: 'dark' | 'light';
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 300 14"
+      className={`block h-auto w-full select-none ${className}`}
+      role="img"
+      aria-label={text}
+    >
+      <text
+        x="0"
+        y="11"
+        textLength="300"
+        lengthAdjust="spacing"
+        fontFamily="Inter, system-ui, sans-serif"
+        fontWeight={700}
+        fontSize="12"
+        fill={tone === 'dark' ? '#111111' : '#FFFFFF'}
+      >
+        {text}
+      </text>
+    </svg>
+  );
+}
+
+/* AUTOBOT horizontal lockup: symbol on the LEFT + wordmark on the RIGHT.
+   Everything is sized in "em" (1em = symbol height) so one font-size scales the whole lockup.
+   tone="dark"  -> turns the white artwork black (for white backgrounds)
+   tone="light" -> keeps the original white artwork (for dark backgrounds) */
+export function AutobotLockup({
+  tone = 'dark',
+  markHeight,
+  hideTextXs = false,
+  className = '',
+}: {
+  tone?: 'dark' | 'light';
+  markHeight?: number;
+  hideTextXs?: boolean;
+  className?: string;
+}) {
+  const { url, alt, markSrc, textSrc } = SITE_DATA.brand.secondLogo;
+  const filter = tone === 'dark' ? { filter: 'brightness(0)' } : undefined;
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={alt}
+      className={`inline-flex shrink-0 items-center leading-none transition-opacity duration-200 hover:opacity-80 ${className}`}
+      style={{ gap: '0.34em', ...(markHeight ? { fontSize: markHeight } : {}) }}
+    >
+      <img
+        src={markSrc}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        style={{ height: '1em', width: 'auto', display: 'block', ...filter }}
+      />
+      <img
+        src={textSrc}
+        alt={alt}
+        draggable={false}
+        className={hideTextXs ? 'ab-text-xs' : ''}
+        style={{ height: '0.46em', width: 'auto', ...filter }}
+      />
+    </a>
+  );
+}
+
 /* Section eyebrow with ">>" blue icon */
 export function Eyebrow({
   text,

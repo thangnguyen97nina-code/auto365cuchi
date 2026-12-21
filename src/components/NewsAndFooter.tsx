@@ -12,7 +12,7 @@ import {
   FileSearch,
 } from 'lucide-react';
 import { SITE_DATA, NewsItem } from '../data/site';
-import { BrandLogo, Eyebrow, SafeImage } from './BrandUI';
+import { Eyebrow, SafeImage, FittedTagline, AutobotLockup } from './BrandUI';
 
 /* 12) TIN TỨC & SỰ KIỆN */
 export function NewsSection({
@@ -200,13 +200,31 @@ export function Footer() {
     >
       <div className="site-container">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[310px_280px_180px_1fr] gap-10 lg:gap-8 pb-[48px]">
-          {/* Col 1: Logo + desc + button */}
-          <div>
-            <BrandLogo variant="white" />
-            <p className="mt-4 text-[12.5px] leading-[1.7] text-[#CCC]">
+          {/* Col 1: Stacked WHITE logos (AUTO365 + tagline + AUTOBOT) + desc + button */}
+          <div className="flex flex-col items-center sm:items-start">
+            <div className="flex w-[220px] sm:w-[300px] flex-col items-center">
+              <a
+                href="#top"
+                aria-label="Auto 365 Củ Chi — Trang chủ"
+                className="block w-full focus-visible:outline-2"
+              >
+                <img
+                  src={SITE_DATA.brand.topLogoWhite}
+                  alt={SITE_DATA.brand.name}
+                  className="block h-auto w-full object-contain"
+                />
+              </a>
+              <div className="mt-[6px] w-full">
+                <FittedTagline text={SITE_DATA.brand.tagline} tone="light" />
+              </div>
+              <div className="mt-[16px]">
+                <AutobotLockup tone="light" className="text-[38px] sm:text-[46px]" />
+              </div>
+            </div>
+            <p className="mt-4 w-full text-[12.5px] leading-[1.7] text-[#CCC]">
               {SITE_DATA.footer.description}
             </p>
-            <div className="mt-5">
+            <div className="mt-[18px] w-full flex justify-start">
               <a
                 href="#gioi-thieu"
                 className="btn-slant h-[38px] w-[132px] text-[12.5px] tracking-[0.03em]"

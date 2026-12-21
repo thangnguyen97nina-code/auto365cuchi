@@ -90,6 +90,17 @@ export const SITE_DATA = {
   brand: {
     name: 'AUTO 365 CỦ CHI',
     tagline: 'HỆ THỐNG NÂNG CẤP XE TOÀN QUỐC',
+    topLogo: '/images/logo/auto365.png',
+    topLogoWhite: '/images/logo/auto365-white.png',
+    secondLogo: {
+      src: '/images/logo/logo-autobot.png',
+      markSrc: '/images/logo/autobot-mark.png',
+      textSrc: '/images/logo/autobot-text.png',
+      srcDark: '/images/logo/logo-autobot-dark.png',
+      useDarkAutobot: false,
+      url: '#',
+      alt: 'AUTOBOT',
+    },
     hotlineDisplay: '0921 365 365',
     hotlineCompact: '0921 365 365',
     hotlineHref: 'tel:0921365365',
@@ -103,7 +114,7 @@ export const SITE_DATA = {
   },
 
   header: {
-    searchPlaceholder: 'Nhập từ khoá tìm kiếm',
+    searchPlaceholder: 'Tìm kiếm',
     warrantyBtn: 'Tra cứu bảo hành',
     hotlineLabel: 'HOTLINE TƯ VẤN',
     categoryBtn: 'DANH MỤC SẢN PHẨM',

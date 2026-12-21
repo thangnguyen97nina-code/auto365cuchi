@@ -522,3 +522,23 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+
+/* ===== Header responsive switches (deterministic media queries) ===== */
+.hdr-desktop { display: none; }
+.hdr-tablet  { display: none; }
+.hdr-mobile  { display: flex; }
+.hdr-drawer  { display: flex; }
+@media (min-width: 768px) {
+  .hdr-mobile { display: none; }
+  .hdr-tablet { display: block; }
+}
+@media (min-width: 1200px) {
+  .hdr-tablet  { display: none; }
+  .hdr-desktop { display: block; }
+  .hdr-drawer  { display: none; }
+}
+/* hide the AUTOBOT wordmark on very small phones (symbol only) */
+@media (max-width: 479px) {
+  .ab-text-xs { display: none; }
+}
