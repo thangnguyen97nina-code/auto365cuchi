@@ -90,7 +90,7 @@ export const SITE_DATA = {
   brand: {
     name: 'AUTO 365 CỦ CHI',
     tagline: 'HỆ THỐNG NÂNG CẤP XE TOÀN QUỐC',
-    hotlineDisplay: '092 136 53 65',
+    hotlineDisplay: '0921 365 365',
     hotlineCompact: '0921 365 365',
     hotlineHref: 'tel:0921365365',
     zaloHref: 'https://zalo.me/0921365365',
@@ -165,9 +165,9 @@ export const SITE_DATA = {
       },
       {
         num: '03',
-        title: 'Dán Film cách nhiệt',
+        title: 'Bảo dưỡng nhanh',
         image: '/images/service-03.jpg',
-        alt: 'Kỹ thuật viên thi công dán phim cách nhiệt ô tô',
+        alt: 'Dịch vụ bảo dưỡng nhanh ô tô tại Auto 365 Củ Chi',
       },
       {
         num: '04',
